@@ -1,0 +1,27 @@
+# Android generated files
+*.iml
+.gradle/
+build/
+captures/
+.externalNativeBuild/
+.cxx/
+
+# Sensitive / local files — NEVER commit these
+local.properties
+*.jks
+*.keystore
+keystore.properties
+
+# APK/AAB outputs — don't commit build artifacts
+*.apk
+*.aab
+
+# IDE
+.idea/
+*.iws
+*.ipr
+.DS_Store
+Thumbs.db
+
+# Test results
+test-results/
