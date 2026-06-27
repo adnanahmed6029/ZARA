@@ -19,4 +19,12 @@ class AppRepository(private val settingsDao: UserSettingsDao) {
     suspend fun resetWater(timestamp: Long) {
         settingsDao.resetWater(timestamp)
     }
+
+    suspend fun updateMedicationCount(count: Int) {
+        settingsDao.updateMedicationCount(count)
+    }
+
+    suspend fun resetMedication(timestamp: Long) {
+        settingsDao.resetMedication(timestamp)
+    }
 }

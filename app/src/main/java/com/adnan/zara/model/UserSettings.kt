@@ -13,5 +13,7 @@ data class UserSettings(
     val waterCurrent: Int = 0,
     val waterReminderEnabled: Boolean = true,
     val medicationReminderEnabled: Boolean = true,
-    val lastWaterReset: Long = 0L
+    val lastWaterReset: Long = 0L,
+    val medicationCount: Int = 0,
+    val lastMedicationReset: Long = 0L
 )

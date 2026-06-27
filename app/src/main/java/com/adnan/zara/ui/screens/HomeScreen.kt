@@ -5,6 +5,8 @@ import android.os.Build
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.background
+import androidx.compose.foundation.clickable
+import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -18,14 +20,18 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.rounded.LocalDrink
 import androidx.compose.material.icons.rounded.Medication
+import androidx.compose.material.icons.rounded.Refresh
+import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -144,10 +150,31 @@ fun HomeScreen(
             TrackerButton(
                 icon = Icons.Rounded.Medication,
                 title = uiState.settings.medicationName,
-                subtitle = "Every 15 min",
+                subtitle = "Taken ${uiState.settings.medicationCount}x today",
                 iconColor = if (isDark) VioletLight else Violet,
                 isDark = isDark,
-                onClick = { },
+                onClick = { viewModel.takeMedication() },
+                modifier = Modifier.weight(1f)
+            )
+        }
+
+        Spacer(Modifier.height(12.dp))
+
+        // Reset buttons row
+        Row(
+            modifier = Modifier.fillMaxWidth(),
+            horizontalArrangement = Arrangement.spacedBy(24.dp)
+        ) {
+            ResetButton(
+                label = "Reset Water",
+                isDark = isDark,
+                onClick = { viewModel.resetWater() },
+                modifier = Modifier.weight(1f)
+            )
+            ResetButton(
+                label = "Reset Meds",
+                isDark = isDark,
+                onClick = { viewModel.resetMedication() },
                 modifier = Modifier.weight(1f)
             )
         }
@@ -158,6 +185,46 @@ fun HomeScreen(
         MantraSection(
             mantras = uiState.mantras,
             isDark = isDark
+        )
+    }
+}
+
+@Composable
+private fun ResetButton(
+    label: String,
+    isDark: Boolean,
+    onClick: () -> Unit,
+    modifier: Modifier = Modifier
+) {
+    val colors = LocalZaraColors.current
+    Row(
+        modifier = modifier
+            .clip(RoundedCornerShape(12.dp))
+            .background(
+                if (isDark) colors.accentIndigo.copy(alpha = 0.1f)
+                else colors.accentViolet.copy(alpha = 0.08f)
+            )
+            .clickable(
+                interactionSource = remember { MutableInteractionSource() },
+                indication = null,
+                onClick = onClick
+            )
+            .padding(horizontal = 12.dp, vertical = 8.dp),
+        horizontalArrangement = Arrangement.Center,
+        verticalAlignment = Alignment.CenterVertically
+    ) {
+        Icon(
+            imageVector = Icons.Rounded.Refresh,
+            contentDescription = label,
+            tint = if (isDark) colors.accentIndigo else colors.accentViolet,
+            modifier = Modifier.size(14.dp)
+        )
+        Spacer(Modifier.width(6.dp))
+        Text(
+            text = label,
+            fontSize = 11.sp,
+            fontWeight = FontWeight.SemiBold,
+            color = if (isDark) colors.accentIndigo else colors.accentViolet
         )
     }
 }

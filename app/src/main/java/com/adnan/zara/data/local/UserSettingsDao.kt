@@ -20,4 +20,10 @@ interface UserSettingsDao {
 
     @Query("UPDATE user_settings SET waterCurrent = 0, lastWaterReset = :timestamp WHERE id = 1")
     suspend fun resetWater(timestamp: Long)
+
+    @Query("UPDATE user_settings SET medicationCount = :count WHERE id = 1")
+    suspend fun updateMedicationCount(count: Int)
+
+    @Query("UPDATE user_settings SET medicationCount = 0, lastMedicationReset = :timestamp WHERE id = 1")
+    suspend fun resetMedication(timestamp: Long)
 }
